@@ -8,3 +8,23 @@ eureka:
         prefer-ip-address: false
         hostname: localhost
         instance-id: ${spring.application.name}:${server.port}
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: CAPTEURS-SERVICE
+              uri: lb://CAPTEURS-SERVICE
+              predicates:
+                - Path=/capteurs/**
+              filters:
+                - RewritePath=/capteurs/(?<lien>.*), /${lien}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,info,gateway"
+  endpoint:
+    gateway:
+      access: read-only
