@@ -20,6 +20,12 @@ spring:
                 - Path=/capteurs/**
               filters:
                 - RewritePath=/capteurs/(?<lien>.*), /${lien}
+            - id: IRRIGATION-SERVICE
+              uri: lb://IRRIGATION-SERVICE
+              predicates:
+                - Path=/irrigation/**
+              filters:
+                - RewritePath=/irrigation/(?<lien>.*), /${lien}
 management:
   endpoints:
     web:
