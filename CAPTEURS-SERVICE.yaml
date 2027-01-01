@@ -3,24 +3,24 @@ eureka:
         registerWithEureka: true
         fetchRegistry: true
         serviceUrl:
-            defaultZone: http://localhost:9095/eureka
+            defaultZone: http://${EUREKA_HOST:localhost}:9095/eureka
     instance:
-        prefer-ip-address: false
+        prefer-ip-address: ${EUREKA_PREFER_IP:false}
         hostname: localhost
-        instance-id: ${spring.application.name}:${server.port}
+        instance-id: ${spring.application.name}:${HOSTNAME:local}:${server.port}
 spring:
   datasource:
-    url: jdbc:mysql://localhost:3306/capteurs?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:3306/capteurs?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC
     username: root
-    password: ""
+    password: "${MYSQL_PASSWORD:}"
   jpa:
     hibernate:
       ddl-auto: update
     show-sql: true
   rabbitmq:
-    host: localhost
+    host: ${RABBITMQ_HOST:localhost}
     port: 5672
-    username: guest
-    password: guest
+    username: ${RABBITMQ_USER:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
 filiere:
   seuil-critique: 15
